@@ -1,0 +1,40 @@
+[hidden]{display:none!important}
+#api-inference{--border:#e2e0ea;
+h1{font-size:2.05rem;letter-spacing:-.04em;margin:38px 0 4px}
+h2{font-size:1.12rem;margin:0}
+p{margin:.4rem 0}
+.subtitle{margin-bottom:20px}
+.box{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:18px}
+.upload{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form{display:grid;gap:8px;min-width:0}
+input{max-width:100%;accent-color:var(--accent)}
+label{font-size:.9rem;font-weight:540}
+button{font:inherit;font-size:.88rem;border-radius:7px;border:1px solid #dad6e9;background:#fff;color:inherit;padding:8px 13px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#submit{background:var(--accent);border-color:var(--accent);color:white}
+.buttons,.controls,.zoom,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.job{grid-column:1/-1}
+.job:has(p:empty):not(:has(progress:not([hidden]))){display:none}
+progress{width:min(100%,430px);accent-color:var(--accent)}
+.result-head p,.hint{font-size:.84rem}
+.controls{padding:14px 0;gap:14px}
+.controls label{display:flex;gap:6px;align-items:center}
+.zoom{margin-left:auto;gap:4px}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figure{margin:0;min-width:0}
+figcaption{font-size:.9rem;font-weight:630;margin-bottom:7px}
+canvas{display:block;width:100%;height:clamp(236px,30vw,480px);border-radius:6px;background:#f0eff3;touch-action:none;cursor:grab}
+.legend{font-size:.77rem;min-height:33px}
+.ramp{display:inline-block;height:8px;width:90px;border-radius:4px;background:linear-gradient(90deg,#1c193b,#5c3ba2,#b84995,#f78255,#fff2ab)}
+.dot{width:10px;height:10px;border-radius:2px}.tumour{background:#c63272}.benign{background:#346b9d}
+:focus-visible{outline:3px solid #a593e0;outline-offset:3px}
+@media(max-width:740px){.upload,.panels{grid-template-columns:1fr}.box{padding:15px}.controls{align-items:flex-start}.zoom{margin-left:0}canvas{height:clamp(250px,61vw,480px)}}
+.hardware{display:flex;align-items:baseline;gap:7px;font-size:.86rem;color:#555469;margin:-9px 0 18px}
+.hardware::before{content:"•";color:#66677b;font-weight:700}
+.hardware[data-state=gpu]::before{content:"✓";color:#15734e}
+.hardware[data-state=cpu]::before{color:#9b4c19}
+#stage-progress{margin-top:6px}
+#annotation-legend span{display:inline-flex;align-items:center;gap:5px}
+#annotation-legend .dot{display:inline-block}
+#annotation-status{margin:0}
+}

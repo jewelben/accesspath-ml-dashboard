@@ -2,24 +2,70 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <title>AccessPath</title>
-  <style>
-    :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #242237; background: #f7f6fa; }
-    body { margin: 0; }
-    main { width: min(34rem, calc(100% - 3rem)); margin: 12vh auto; }
-    h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); margin: 0; letter-spacing: -.05em; }
-    p { color: #555469; margin: .7rem 0 1.6rem; }
-    a { display: inline-block; background: #51409d; color: white; border-radius: .45rem; padding: .6rem .95rem; text-decoration: none; }
-    a:focus-visible { outline: 3px solid #242237; outline-offset: 3px; }
-  </style>
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AccessPath · Study overview</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="inference.css">
+  <script defer src="config.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="review_source.js"></script>
+  <script defer src="inference.js"></script>
 </head>
 <body>
-  <main>
-    <h1>AccessPath</h1>
-    <p>Research dashboard for reviewing study results.</p>
-    <a href="https://accesspath-study.graciouspaddock11.chatgpt.site/">Open the private dashboard</a>
-  </main>
+  <a class="skip" href="#main">Skip to results</a>
+  <header><div class="frame navline" id="navigation"></div></header>
+  <main tabindex="-1" class="frame" id="main"></main>
+  <section class="frame" id="api-inference" hidden>
+  <h1>Run inference</h1>
+  <p class="subtitle">Clinical H&amp;E · Joint ensemble · 2.2 µm</p>
+  <div class="hardware" id="hardware" role="status">Checking GPU availability…</div>
+  <section class="box upload" aria-label="Submit slide">
+   <div><h2>Open an SVS slide</h2><p>The study machine deletes the original after preprocessing. Results expire within 24 hours of upload.</p></div>
+   <form>
+    <label for="slide">Choose slide</label>
+    <input id="slide" type="file" accept=".svs" required>
+    <label for="annotation">Annotation file <span class="hint">(optional)</span></label>
+    <input id="annotation" type="file" accept=".geojson,.xml" aria-describedby="annotation-help annotation-status">
+    <p id="annotation-help" class="hint">QuPath GeoJSON or ImageScope XML in original slide pixels. The study server stores it with the temporary result.</p>
+    <p id="annotation-status" class="hint" role="status" hidden></p>
+    <div class="buttons"><button id="submit">Run inference</button><button id="cancel" type="button" hidden>Cancel upload</button></div>
+   </form>
+   <div class="job">
+    <progress id="progress" max="100" hidden aria-label="Slide upload progress"></progress>
+    <p id="status" role="status" aria-live="polite"></p>
+    <progress id="stage-progress" max="100" hidden aria-label="Inference stage progress"></progress>
+    <p id="stage-detail" class="hint" hidden></p>
+   </div>
+  </section>
+  <section class="box results" id="result" hidden>
+   <div class="result-head"><div><h2>Slide predictions</h2><p id="expiry"></p></div></div>
+   <div class="controls">
+    <label>Probability cutoff <input id="cutoff" type="range" min="0" max="1" step=".01" value=".5"> <output id="cutoff-value">0.50</output></label>
+    <label><input id="edge" type="checkbox"> Tissue edge only</label>
+    <label id="annotation-controls" hidden><input id="show-annotation" type="checkbox" checked> Show annotations</label>
+    <label id="distance-control" hidden>Distance from edge <input id="distance" type="range" min=".5" max="10" step=".1" value="2"> <output id="distance-value">2.0 mm</output></label>
+    <div class="zoom" aria-label="Linked zoom"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="fit" type="button">Fit</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button></div>
+   </div>
+   <div class="panels">
+    <figure><figcaption>Tissue image</figcaption><canvas aria-label="Tissue image"></canvas><div id="annotation-legend" class="legend" hidden></div></figure>
+    <figure><figcaption>Probability map</figcaption><canvas aria-label="Tumour probability map"></canvas><div class="legend"><span>0</span><i class="ramp"></i><span>1</span></div></figure>
+    <figure><figcaption id="mask-title">Binary tumour mask</figcaption><canvas aria-labelledby="mask-title"></canvas><div class="legend"><i class="dot tumour"></i> Tumour <i class="dot benign"></i> Non-tumour <span id="masked-legend" hidden> · Edge band only</span></div></figure>
+   </div>
+   <p class="hint">Scroll to zoom. Drag any panel to move all three.</p>
+   <p class="hint" id="edge-note" hidden>The edge view measures distance from the visible outer tissue contour. Surgical margin status requires a verified pathology reference.</p>
+  </section>
+   </section>
+  <footer class="frame"><span>AccessPath &nbsp; / &nbsp; Research use only</span><span id="scope"></span></footer>
+  <dialog id="dialog"></dialog>
+  <div id="tip" role="tooltip" hidden></div>
+  <noscript>Enable JavaScript to explore the study results.</noscript>
 </body>
 </html>
